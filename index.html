@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño y Reparaciones Carmelita | Carmen Bravo Figueroa</title>
+    <meta name="description" content="Diseño y Reparaciones Carmelita - Moda femenina, masculina, ajustes y reparación de prendas con ética profesional y corazón.">
+    
+    <!-- Fuentes: Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            /* Paleta de Colores */
+            --primary-color: #c77d63;
+            --primary-dark: #8a4b36;
+            --primary-light: #ebc3b6;
+            --secondary-color: #f9f5f0;
+            --accent-pink: #f7b4b4;
+            --accent-gold: #d4af37;
+            --accent-teal: #8ac6d1;
+            --text-color: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --off-white: #fdfbf9;
+            
+            /* Efectos */
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-hover: 0 20px 40px rgba(199, 125, 99, 0.15);
+            --shadow-float: 0 15px 35px rgba(0,0,0,0.1);
+            --radius-std: 20px;
+            --radius-btn: 50px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- RESET Y BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.8; 
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            font-weight: 400; 
+        }
+        
+        h1, h2, h3, h4 { 
+            font-family: 'Cormorant Garamond', serif; 
+            color: #2c2c2c; 
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        
+        h1 { font-style: italic; letter-spacing: -1px; }
+        
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; display: block; height: auto; }
+        ul { list-style: none; }
+
+        /* --- UTILIDADES --- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 42px;
+            border-radius: var(--radius-btn);
+            font-weight: 600; 
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(199, 125, 99, 0.3);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background-color: var(--primary-dark);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover::before { width: 100%; }
+        .btn-primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(199, 125, 99, 0.5);
+        }
+
+        /* --- ANIMACIONES GENERALES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255,255,255,0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; height: 90px; transition: height 0.3s; }
+        header.scrolled nav { height: 70px; }
+
+        .logo { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: 2.2rem; 
+            font-weight: 700; 
+            font-style: italic;
+            color: var(--primary-dark); 
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .logo span { color: var(--primary-color); font-style: normal; }
+
+        .nav-links { 
+            display: flex; 
+            gap: 40px; 
+        }
+        
+        .nav-links a { 
+            color: #444; 
+            font-weight: 500; 
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .menu-toggle { 
+            display: none; 
+            font-size: 1.6rem; 
+            cursor: pointer; 
+            color: var(--primary-color); 
+            z-index: 1002;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(255,245,240,0.92) 0%, rgba(255,250,245,0.88) 100%), 
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; position: relative;
+            text-align: center;
+        }
+        
+        .hero::before {
+            content: ''; position: absolute; bottom: -50px; left: -100px; width: 300px; height: 300px;
+            background: var(--accent-gold); border-radius: 50%; filter: blur(100px); opacity: 0.2; animation: floatBlob 8s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: ''; position: absolute; top: 50px; right: -50px; width: 200px; height: 200px;
+            background: var(--accent-pink); border-radius: 50%; filter: blur(90px); opacity: 0.2; animation: floatBlob 10s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 850px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem; /* Ajustado para acomodar 3 líneas */
+            margin-bottom: 25px; 
+            background: linear-gradient(45deg, #1a1a1a, var(--primary-color));
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out 0.2s forwards; 
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero-content p {
+            font-size: 1.4rem; 
+            font-weight: 300;
+            margin-bottom: 45px; 
+            color: #555;
+            font-family: 'Montserrat', sans-serif;
+            animation: fadeInUp 1s ease-out 0.6s forwards; 
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-content .btn {
+            animation: fadeInUp 1s ease-out 1s forwards; 
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* --- ABOUT --- */
+        .about { background-color: var(--white); position: relative; overflow: hidden; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        
+        .about-img { 
+            border-radius: var(--radius-std); 
+            overflow: hidden; 
+            box-shadow: var(--shadow-float); 
+            transform: rotate(-2deg); 
+            transition: var(--transition); 
+            height: 550px; 
+            position: relative;
+        }
+
+        .about-img:hover { transform: rotate(0deg) scale(1.02); }
+        
+        .about-img .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out, transform 6s ease-out; 
+            transform: scale(1.05);
+        }
+
+        .about-img .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .about-text h2 { font-size: 3.5rem; margin-bottom: 30px; color: var(--primary-dark); }
+        .about-text p { margin-bottom: 20px; color: var(--text-light); font-size: 1.05rem; }
+        .about-text strong { color: var(--primary-color); font-weight: 700; }
+
+        /* --- SERVICES --- */
+        .services { background-color: var(--secondary-color); }
+        .section-header { margin-bottom: 60px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        
+        .service-card {
+            background: var(--white); padding: 45px 30px; border-radius: 25px; text-align: center;
+            box-shadow: var(--shadow-soft); transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .service-card:hover::before { transform: scaleX(1); }
+        
+        .icon-wrapper {
+            width: 80px; height: 80px; margin: 0 auto 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: white; font-size: 2.2rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Gradients */
+        .icon-female { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .icon-male { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+        .icon-repair { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+        .icon-adjust { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); }
+        
+        .service-card:hover .icon-wrapper { transform: rotate(360deg) scale(1.1); filter: brightness(1.1); }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.6rem; letter-spacing: 0.5px; }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* --- GALERIA DINAMICA --- */
+        .gallery-section {
+            background-color: #1a1a1a;
+            color: var(--white);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-title {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 3rem;
+            font-style: italic;
+        }
+        
+        .gallery-subtitle {
+            color: var(--primary-light);
+            margin-bottom: 60px;
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: 380px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        /* Transición lenta y elegante 1.2s */
+        .gallery-card .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out, transform 6s ease-out; 
+            transform: scale(1);
+        }
+
+        .gallery-card .slide.active {
+            opacity: 1;
+            transform: scale(1.1); 
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 30px 20px;
+            z-index: 10;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-card:hover .gallery-overlay { transform: translateY(0); }
+        
+        .gallery-overlay h3 {
+            color: var(--primary-light);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif; 
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            color: #ddd;
+            opacity: 0.8;
+        }
+
+        /* --- VALUES --- */
+        .values { background: var(--white); text-align: center; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-top: 60px; }
+        .value-item { padding: 20px; }
+        .value-item i { font-size: 3rem; margin-bottom: 25px; background: -webkit-linear-gradient(var(--primary-color), var(--accent-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; transition: transform 0.3s; }
+        .value-item:hover i { transform: scale(1.2) rotate(5deg); }
+        .value-item h4 { margin-bottom: 10px; font-size: 1.4rem; }
+        .value-item p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* --- CONTACT --- */
+        .cta-section { background-color: var(--off-white); text-align: center; }
+        .cta-box { 
+            background: linear-gradient(120deg, #fff 0%, #fff5f0 100%); 
+            padding: 80px 40px; 
+            border-radius: 30px; 
+            border: 2px dashed var(--primary-color); 
+            position: relative;
+        }
+
+        /* --- FOOTER --- */
+        footer { background-color: #222; color: #fff; padding: 80px 0 30px; }
+        .footer-content { display: flex; flex-wrap: wrap; gap: 50px; justify-content: space-between; margin-bottom: 50px; }
+        .footer-col { flex: 1; min-width: 250px; }
+        .footer-col h4 { color: var(--primary-color); margin-bottom: 25px; font-size: 1.3rem; font-family: 'Cormorant Garamond', serif; }
+        .footer-col p { color: #aaa; margin-bottom: 10px; font-size: 0.95rem; }
+        
+        .social-icons a { 
+            width: 40px; height: 40px; background: rgba(255,255,255,0.05); color: white; border-radius: 50%; 
+            display: inline-flex; align-items: center; justify-content: center; margin-right: 12px; transition: 0.3s; 
+        }
+        .social-icons a:hover { background: var(--primary-color); transform: translateY(-5px); box-shadow: 0 5px 15px rgba(199, 125, 99, 0.4); }
+
+        /* --- FLOATING ELEMENTS --- */
+        .float-wa {
+            position: fixed; width: 65px; height: 65px; bottom: 35px; right: 35px;
+            background: #25d366; color: #FFF; border-radius: 50%;
+            text-align: center; font-size: 32px; 
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); 
+            z-index: 1000;
+            display: flex; align-items: center; justify-content: center; 
+            animation: pulse 2s infinite;
+            transition: transform 0.3s;
+        }
+        
+        .float-wa:hover { transform: scale(1.1); }
+        
+        @keyframes pulse { 
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); transform: scale(1); } 
+            50% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); transform: scale(1.05); } 
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); transform: scale(1); } 
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 968px) {
+            .about-grid { grid-template-columns: 1fr; gap: 50px; }
+            .about-img { height: 400px; order: -1; } 
+            .hero-content h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 80%; height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                z-index: 1001;
+            }
+
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; }
+            
+            .menu-toggle i.fa-bars { display: block; }
+            .menu-toggle.active i.fa-bars { display: none; }
+            .menu-toggle.active i.fa-times { display: block; }
+            .menu-toggle i.fa-times { display: none; }
+
+            .hero-content h1 { font-size: 2.4rem; }
+            .section-padding { padding: 70px 0; }
+            .cta-box { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="navbar">
+        <div class="container">
+            <nav>
+                <div class="logo">CARMELITA <span>.</span></div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#nosotros" class="nav-link">Nosotros</a>
+                    <a href="#servicios" class="nav-link">Servicios</a>
+                    <a href="#galeria" class="nav-link">Galería</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                </div>
+                <div class="menu-toggle" id="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                    <i class="fas fa-times"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <!-- Título Restaurado a la versión completa -->
+            <h1>Diseño y Reparaciones<br>CARMELITA<br>con Alma, Estilo y Corazón</h1>
+            <p>Donde la creatividad se encuentra con la ética profesional. Transformamos tus prendas con pasión y atención al detalle.</p>
+            <a href="https://wa.me/573215321436" target="_blank" class="btn btn-primary">
+                Escribir a Carmen <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="section-padding about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img reveal" id="slider-carmen">
+                    <img src="https://z-cdn-media.chatglm.cn/files/607a7232-87ca-482e-833e-688eb320b4ac.png?auth_key=1880389691-54f595e91a9a43fb9b401dce321eb14e-0-96089edb01a90153f0dd72f62494685f" class="slide active" alt="Taller Carmelita">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ef4a864f-f4ce-4f96-b71b-53cf0f512a52.png?auth_key=1880389691-93cfb6dacca64b5bbc3c1be2fbdbf004-0-5f9a1bf739e101204c8d4e3d7d8fffea" class="slide" alt="Detalles de costura">
+                    <img src="https://z-cdn-media.chatglm.cn/files/4b0d9422-b587-4aa3-9d45-568aa714e9bf.png?auth_key=1880389691-a5e9a21a949548f28bbd0d5563cc2490-0-4bad5d85d5ad54793444ebc4741f5015" class="slide" alt="Proceso creativo">
+                    <img src="https://z-cdn-media.chatglm.cn/files/042bfb04-ac0e-47e2-a117-a205af8566e0.png?auth_key=1880389691-2a1910fcebef4f98a9966082da12a34a-0-35913271de1e728a95a98ef85b610539" class="slide" alt="Carmen Bravo">
+                </div>
+                <div class="about-text reveal">
+                    <h2>Soy Carmen Bravo Figueroa</h2>
+                    <p>Creo firmemente que cada prenda cuenta una historia. En <strong>Diseño y Reparaciones Carmelita</strong>, no solo arreglamos tela; revitalizamos recuerdos y restauramos confianza.</p>
+                    <p>Mi enfoque es la <strong>Atención personalizada con corazón</strong>. Me tomo el tiempo de entender lo que necesitas, ya sea un diseño femenino innovador o una reparación masculina impecable.</p>
+                    <p>La ética es mi sello de identidad. Trato cada prenda como si fuera mía, garantizando un acabado que perdura.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section-padding services">
+        <div class="container">
+            <div class="text-center reveal section-header">
+                <h2>Nuestros Servicios Creativos</h2>
+                <p style="color: #777; margin-top: 10px; font-size: 1.1rem;">Soluciones coloridas y profesionales para tu vestuario</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="icon-wrapper icon-female"><i class="fas fa-female"></i></div>
+                    <h3>Diseño Femenino</h3>
+                    <p>Vestidos, blusas y faldas diseñadas para resaltar tu belleza natural con cortes modernos.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-wrapper icon-male"><i class="fas fa-male"></i></div>
+                    <h3>Diseño Masculino</h3>
+                    <p>Camisas y pantalones de alto couture. Elegancia, estilo y comfort hechos a tu medida.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-wrapper icon-repair"><i class="fas fa-tools"></i></div>
+                    <h3>Reparación de Prendas</h3>
+                    <p>Restauramos y devolvemos la vida a tus prendas favoritas con acabados invisibles.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-wrapper icon-adjust"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>Ajustes</h3>
+                    <p>Modificaciones de talla precisas para que tu ropa te quede perfecta, como hecha para ti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DINÁMICA -->
+    <section id="galeria" class="section-padding gallery-section">
+        <div class="container">
+            <div class="text-center reveal section-header">
+                <h2 class="gallery-title">Galería de Trabajos</h2>
+                <span class="gallery-subtitle">Mira la magia en acción • Pasa el mouse para pausar</span>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Carrusel 1: Diseño Femenino -->
+                <div class="gallery-card reveal" id="slider-femenino">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" loading="lazy" class="slide active">
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80" loading="lazy" class="slide">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" loading="lazy" class="slide">
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=80" loading="lazy" class="slide">
+                    <div class="gallery-overlay">
+                        <h3>Diseño Femenino</h3>
+                        <p>Elegancia en cada detalle y costura</p>
+                    </div>
+                </div>
+
+                <!-- Carrusel 2: Diseño Masculino -->
+                <div class="gallery-card reveal" id="slider-masculino">
+                    <img src="https://z-cdn-media.chatglm.cn/files/3c243ef0-f352-441f-a1fb-b1a0ce23d464.png?auth_key=1880395455-c184223b84064934a0f256a8c35cbe0c-0-ce0a339a0240070e6b65821f87a02f2b" loading="lazy" class="slide active" alt="Estilo Casual Urbano">
+                    <img src="https://z-cdn-media.chatglm.cn/files/14395703-e6fb-42db-bb0f-e85372c7fd56.png?auth_key=1880395455-fd9cd8d952434bdb9495a221ebd512e7-0-d1a8bdbc205121bab6069e816192027b" loading="lazy" class="slide" alt="Variedad de Estilos">
+                    <img src="https://z-cdn-media.chatglm.cn/files/491d20df-bb3e-4a02-b31e-2c3a2a68bce3.png?auth_key=1880395455-077e696d94bd4729b8ab0cf2b62eb93e-0-89616698c820280b6b50579e9213169c" loading="lazy" class="slide" alt="Traje Elegante">
+                    <img src="https://z-cdn-media.chatglm.cn/files/874e9b80-8aba-416c-ba00-c0ec8e09c5ab.png?auth_key=1880395455-3116912044e9485f8a5a8ca8ab4c9aec-0-11af0024700725a6e474b6c0f55b89e7" loading="lazy" class="slide" alt="Look Formal Moderno">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6f526899-971f-461c-b730-2dec8f77a40b.png?auth_key=1880395455-8938aa4e3f1841b3b7b57685e2d2dfda-0-cf6024c23b4a6fe689818dd030317bfc" loading="lazy" class="slide" alt="Ropa Deportiva">
+                    <img src="https://z-cdn-media.chatglm.cn/files/66275346-fa1f-47cc-8c33-183e0a1c9d53.png?auth_key=1880395455-0d49c16d6f254acd968d7ea086874488-0-0fe5ea3db23c15bc22f4037abfdf246e" loading="lazy" class="slide" alt="Estilo Casual Callejero">
+                    <img src="https://z-cdn-media.chatglm.cn/files/52243db5-c243-4588-a7b1-cf561212222a.png?auth_key=1880395455-5a745c7215c24c61b1af797f01a0e108-0-1de595193d8ad89f542b7245ce44786a" loading="lazy" class="slide" alt="Gimnasio y Actividad">
+                    
+                    <div class="gallery-overlay">
+                        <h3>Diseño Masculino</h3>
+                        <p>Estilos urbanos, formales y deportivos</p>
+                    </div>
+                </div>
+
+                <!-- Carrusil 3: REPARACIÓN DE PRENDAS -->
+                <div class="gallery-card reveal" id="slider-reparaciones">
+                    <img src="https://z-cdn-media.chatglm.cn/files/bbcfbbc7-af8c-474a-81d9-db6d4a8b225b.png?auth_key=1880393903-fab2595785264df9ba1df5525143b897-0-aef67cb2779765cffff8838f6a17aaef" loading="lazy" class="slide active" alt="Taller de reparación">
+                    <img src="https://z-cdn-media.chatglm.cn/files/9d1491e7-29a6-4a6a-83cd-e5881266327d.png?auth_key=1880393903-bc4ffe2550e44c258b268e8607e504ad-0-166a84a9f92c81abea5bb82a313df504" loading="lazy" class="slide" alt="Herramientas y prendas">
+                    <img src="https://z-cdn-media.chatglm.cn/files/40f760f0-2610-40ae-a1a2-d509858b4461.png?auth_key=1880393903-8d060704d0a94d319118879efeeb76fc-0-3bc94d0aa34cc4a83b31e9283f0c7f6f" loading="lazy" class="slide" alt="Manos trabajando prenda">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6944152a-d99c-46b6-870c-95d964b0b928.png?auth_key=1880393903-10e1d4879d494c31ae44d35f113cbc32-0-aee73d9ad4fdc13b944e951da2d45d74" loading="lazy" class="slide" alt="Proceso de reparación detallado">
+                    <img src="https://z-cdn-media.chatglm.cn/files/75bc25e0-c259-432b-b8b0-71b47daeb3c8.png?auth_key=1880393903-00fd88db0b71460a869f19e89825eed5-0-1e8612dab738a87495da03d31bcce0c2" loading="lazy" class="slide" alt="Costura de vestido de novia">
+                    <img src="https://z-cdn-media.chatglm.cn/files/2efdc94b-8a46-4fe4-a695-625848ad2b3b.png?auth_key=1880393903-bb3621c3ac9147e0b2dcbd6cfe79d137-0-87df75d3e3b919aafa3f0c7a94463be0" loading="lazy" class="slide" alt="Detalle de parche en mezclilla">
+                    
+                    <div class="gallery-overlay">
+                        <h3>Reparación de Prendas</h3>
+                        <p>Restauración y cuidado especializado</p>
+                    </div>
+                </div>
+
+                <!-- Carrusel 4: AJUSTES A LA MEDIDA -->
+                <div class="gallery-card reveal" id="slider-ajustes">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a8ea1f17-c769-43a0-abaf-a5fe0b917894.png?auth_key=1880391658-d17816b6aa1646ed85a9c31d43421ad0-0-aac8d6112e30988fab8e3e4a67f87722" loading="lazy" class="slide active" alt="Ajuste de prenda">
+                    <img src="https://z-cdn-media.chatglm.cn/files/1dba9d34-4c39-440b-9090-371165117f24.png?auth_key=1880391658-5cfa3b1be1084808b19567254fb22052-0-ec8f464fee8c9feaff7cd9d5034ec522" loading="lazy" class="slide" alt="Medición de traje">
+                    <img src="https://z-cdn-media.chatglm.cn/files/9026ab8d-601a-4dcf-964c-44e8d53039f9.png?auth_key=1880391658-19dcb3efc868498c92261d521e14d5fa-0-9a37b69736cbeeeecd06fdfbd6de7815" loading="lazy" class="slide" alt="Prueba de vestuario">
+                    <img src="https://z-cdn-media.chatglm.cn/files/d5ebf0cc-dc25-467f-afe3-6f1f869ee183.png?auth_key=1880391658-63399d440a5a46ecbdaa5285ae9a908d-0-d2e0827ddbcdb9b12707ec6ff50d0bb6" loading="lazy" class="slide" alt="Ajuste grupal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/7669ed4f-c61f-40f9-8e69-3bcbacd7d999.png?auth_key=1880391658-b1765ec4cd404d5da340b1d0a885546a-0-fb601e75e438ed630ba51f119910190f" loading="lazy" class="slide" alt="Taller de ajustes">
+                    <img src="https://z-cdn-media.chatglm.cn/files/643f117b-eb0b-45c3-b8e1-0ef3ef24a7e1.png?auth_key=1880391658-3976f66f7c5140c2b9f0d0b1044d8c88-0-4f794d1b3c3a6b4a6e04b3e329314ad4" loading="lazy" class="slide" alt="Detalles de ajuste">
+                    
+                    <div class="gallery-overlay">
+                        <h3>Ajustes a la medida</h3>
+                        <p>Precisión milimétrica para el look perfecto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="section-padding values">
+        <div class="container">
+            <h2 class="reveal">¿Por qué elegirnos?</h2>
+            <div class="values-grid">
+                <div class="value-item reveal">
+                    <i class="fas fa-heart"></i>
+                    <h4>Hecho con Corazón</h4>
+                    <p>Ponemos amor y dedicación en cada puntada que realizamos.</p>
+                </div>
+                <div class="value-item reveal">
+                    <i class="fas fa-gem"></i>
+                    <h4>Ética Profesional</h4>
+                    <p>Transparencia, honestidad y calidad superior en cada entrega.</p>
+                </div>
+                <div class="value-item reveal">
+                    <i class="fas fa-palette"></i>
+                    <h4>Diseño Creativo</h4>
+                    <p>Asesoría de imagen y estilo único para resaltar tu personalidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section-padding cta-section">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2>¡Hablemos de Moda!</h2>
+                <p style="margin: 20px 0; font-size: 1.1rem; color: #555;">Agenda tu cita o consulta por WhatsApp sin compromiso.</p>
+                <a href="https://wa.me/573215321436" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> 321 532 1436
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>CARMELITA DESIGN</h4>
+                    <p>Creatividad textil y reparaciones éticas con la calidez de Carmen Bravo.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone-alt" style="color:var(--primary-color); margin-right:10px;"></i> 321 532 1436</p>
+                    <p><i class="fas fa-map-marker-alt" style="color:var(--primary-color); margin-right:10px;"></i> Colombia</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center" style="margin-top: 40px; border-top: 1px solid #333; padding-top: 20px; color: #666; font-size: 0.85rem;">
+                <p>&copy; 2023 Carmen Bravo Figueroa. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante -->
+    <a href="https://wa.me/573215321436" class="float-wa" target="_blank" aria-label="Chat en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts de Animación y Galería -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Animación de Scroll (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { 
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 2. Efecto Header al hacer Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 3. Menú Móvil Mejorado
+            const mobileMenuBtn = document.getElementById('mobileMenu');
+            const navLinks = document.getElementById('navLinks');
+            const navLinksItems = document.querySelectorAll('.nav-link');
+
+            function toggleMenu() {
+                mobileMenuBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+
+            navLinksItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(navLinks.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // 4. Lógica Unificada de Sliders Automáticos
+            const sliderIds = [
+                'slider-femenino', 
+                'slider-masculino', 
+                'slider-reparaciones', 
+                'slider-ajustes', 
+                'slider-carmen'
+            ];
+
+            // Configuración global de sliders (4s intervalo, 1.2s fade)
+            const config = {
+                intervalTime: 4000, 
+                transitionTime: 1200 
+            };
+
+            sliderIds.forEach(id => {
+                const slider = document.getElementById(id);
+                if (!slider) return;
+
+                const slides = slider.querySelectorAll('.slide');
+                if (slides.length < 2) return; 
+
+                let currentSlide = 0;
+                let interval;
+                let isPaused = false;
+
+                function nextSlide() {
+                    if (isPaused) return; 
+                    
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add('active');
+                }
+
+                function startSlider() {
+                    if (interval) clearInterval(interval);
+                    interval = setInterval(nextSlide, config.intervalTime);
+                }
+
+                function stopSlider() {
+                    clearInterval(interval);
+                }
+
+                slider.addEventListener('mouseenter', () => {
+                    isPaused = true;
+                    stopSlider();
+                });
+
+                slider.addEventListener('mouseleave', () => {
+                    isPaused = false;
+                    startSlider();
+                });
+
+                setTimeout(() => {
+                    startSlider();
+                }, Math.random() * 1000);
+            });
+        });
+    </script>
+</body>
+</html>
